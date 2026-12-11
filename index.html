@@ -127,5 +127,18 @@ if(!found) alert('No matching products yet. More products coming soon!');
 document.getElementById('products').scrollIntoView();
 }
 </script>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+  "https://obetmadoqmqvniqslkia.supabase.co",
+  "sb_publishable_SAG9fawx5Nwx4Qv1-7cipA_umLdcCjy"
+);
+
+window.etukaSupabase = supabase;
+console.log("EtukaSales AI Supabase initialized!");
+</script>
+
 </body>
 </html>
