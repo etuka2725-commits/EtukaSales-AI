@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EtukaSales AI | Global Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f8fc;color:#172033}
+header{background:#102b50;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold;color:#39d5a0}
+nav a{color:white;text-decoration:none;margin:0 8px;font-size:14px}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#102b50,#087b73);color:white;text-align:center}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6}
+.search{max-width:550px;margin:25px auto;display:flex;background:white;border-radius:8px;overflow:hidden}
+.search input{flex:1;min-width:0;padding:15px;border:0;outline:none}
+.search button{background:#18a77d;color:white;border:0;padding:15px;cursor:pointer}
+.button{display:inline-block;background:#18a77d;color:white;padding:13px 22px;border-radius:6px;text-decoration:none;border:0;cursor:pointer}
+section{padding:35px 6%}
+h2{color:#102b50}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px}
+.category,.product{background:white;padding:20px;border-radius:10px;text-align:center;box-shadow:0 2px 10px #0000000d}
+.category{font-weight:bold}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.product .picture{font-size:55px;background:#edf3f8;padding:20px;border-radius:8px}
+.product h3{font-size:17px}
+.price{color:#087b73;font-weight:bold}
+.ai{background:#e4f7f0;text-align:center;padding:40px 7%;border-radius:12px}
+footer{background:#102b50;color:white;padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">EtukaSales AI</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#sell">Sell with us</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>One Marketplace. Millions of Products.</h1>
+<p>Discover, shop and sell worldwide with AI-powered shopping assistance.</p>
+<div class="search">
+<input id="search" placeholder="Search for products worldwide...">
+<button onclick="searchProducts()">Search</button>
+</div>
+<a class="button" href="#products">Explore Marketplace</a>
+</div>
+
+<section id="categories">
+<h2>Explore Categories</h2>
+<div class="categories">
+<div class="category">📱 Electronics</div>
+<div class="category">👕 Fashion</div>
+<div class="category">🏠 Home & Living</div>
+<div class="category">💄 Beauty</div>
+<div class="category">🥗 Food</div>
+<div class="category">⚽ Sports</div>
+<div class="category">🧸 Toys</div>
+<div class="category">🚗 Automotive</div>
+</div>
+</section>
+
+<section id="products">
+<h2>Featured Products</h2>
+<p>Discover products from our global sellers.</p>
+<div class="products" id="productList">
+<div class="product">
+<div class="picture">📱</div>
+<h3>Smartphone</h3>
+<p class="price">Coming soon</p>
+</div>
+<div class="product">
+<div class="picture">⌚</div>
+<h3>Smart Watch</h3>
+<p class="price">Coming soon</p>
+</div>
+<div class="product">
+<div class="picture">👟</div>
+<h3>Fashion Sneakers</h3>
+<p class="price">Coming soon</p>
+</div>
+<div class="product">
+<div class="picture">🎧</div>
+<h3>Wireless Headphones</h3>
+<p class="price">Coming soon</p>
+</div>
+</div>
+</section>
+
+<section class="ai">
+<h2>Meet Your AI Shopping Assistant</h2>
+<p>Get help discovering products, comparing choices and finding what you need.</p>
+<button class="button" onclick="alert('AI assistant coming soon!')">AI Assistant – Coming Soon</button>
+</section>
+
+<section id="sell">
+<h2>Become a Seller</h2>
+<p>Bring your products to the global EtukaSales AI marketplace.</p>
+<p>Marketplace commission: 10% per successful sale.</p>
+<button class="button" onclick="alert('Seller registration coming soon!')">Join as a Seller</button>
+</section>
+
+<footer>
+<h3>EtukaSales AI</h3>
+<p>One Marketplace. Millions of Products. AI-Powered Sales.</p>
+<p>Global shopping, smarter selling.</p>
+<p>© 2026 EtukaSales AI. All rights reserved.</p>
+</footer>
+
+<script>
+function searchProducts(){
+const term=document.getElementById('search').value.toLowerCase();
+const products=document.querySelectorAll('.product');
+let found=0;
+products.forEach(product=>{
+const match=product.innerText.toLowerCase().includes(term);
+product.style.display=match?'block':'none';
+if(match) found++;
+});
+if(!found) alert('No matching products yet. More products coming soon!');
+document.getElementById('products').scrollIntoView();
+}
+</script>
+</body>
+</html>
